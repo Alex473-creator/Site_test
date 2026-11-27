@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дарья — косметолог и массажист в Магнитогорске | Запись на консультацию</title>
+    <meta name="description" content="Профессиональная косметология и массаж в Магнитогорске: чистки, пилинги, лимфодренажный и расслабляющий массаж. Индивидуальный подход, опыт более 5 лет. Запись: 8 (982) 335-62-5">
+    <meta property="og:title" content="Дарья — косметолог и массажист в Магнитогорске">
+    <meta property="og:description" content="Индивидуальный подход, честность и комфорт в каждом сеансе. Опыт более 5 лет.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141416'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23d8b39f' text-anchor='middle'>Д</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #141416;
+            --bg-card: #1f1f23;
+            --bg-card-2: #25252a;
+            --accent: #d8b39f;
+            --gold: #c9a86a;
+            --text: #f5f2ee;
+            --text-2: #a8a29a;
+            --border: rgba(216, 179, 159, 0.15);
+            --radius: 18px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.25; font-weight: 600; }
+
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ==== Шапка ==== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(20, 20, 22, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .navbar {
+            max-width: 1200px; margin: 0 auto; padding: 0.9rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700; color: var(--accent); letter-spacing: 0.5px;
+        }
+        .pc-menu { display: flex; align-items: center; gap: 1.6rem; }
+        .pc-menu a {
+            color: var(--text-2); font-size: 0.9rem; font-weight: 500;
+            padding-bottom: 4px; position: relative; white-space: nowrap;
+        }
+        .pc-menu a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px; background: var(--accent); border-radius: 2px; transition: width 0.3s;
+        }
+        .pc-menu a:hover, .pc-menu a.active { color: var(--accent); }
+        .pc-menu a:hover::after, .pc-menu a.active::after { width: 100%; }
+
+        /* ==== Бургер ==== */
+        .burger {
+            display: none; flex-direction: column; justify-content: center; gap: 5px;
+            width: 44px; height: 44px; padding: 10px;
+            background: transparent; border: 1px solid var(--border); border-radius: 10px;
+            cursor: pointer; z-index: 201;
+        }
+        .burger span {
+            display: block; width: 100%; height: 2px;
+            background: var(--text); border-radius: 2px; transition: 0.3s;
+        }
+        .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .mobile-menu {
+            position: fixed; inset: 0; z-index: 200;
+            background: rgba(20, 20, 22, 0.98);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s;
+        }
+        .mobile-menu.open { opacity: 1; visibility: visible; }
+        .mobile-menu nav ul { text-align: center; }
+        .mobile-menu nav a {
+            display: block; padding: 0.7rem 0;
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text);
+        }
+        .mobile-menu nav a:hover { color: var(--accent); }
+        .mobile-contacts {
+            margin-top: 2rem; display: flex; flex-direction: column; gap: 0.5rem; text-align: center;
+        }
+        .mobile-contacts a { color: var(--text-2); font-size: 1rem; }
+        .mobile-contacts a:hover { color: var(--accent); }
+        .mobile-menu .btn { margin-top: 1.8rem; }
+
+        /* ==== Кнопки ==== */
+        .btn {
+            display: inline-block; padding: 0.85rem 1.9rem; border: none; border-radius: 50px;
+            font-family: 'Manrope', sans-serif; font-size: 0.95rem; font-weight: 600;
+            cursor: pointer; transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            color: #1a1a1d;
+        }
+        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(216, 179, 159, 0.25); }
+        .btn-outline {
+            background: transparent; color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+        /* ==== Секции ==== */
+        section { position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-tag {
+            display: block; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 3px; color: var(--accent); margin-bottom: 1rem;
+        }
+        .section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 2.2rem; }
+        .section-title::after {
+            content: ''; display: block; margin-top: 0.9rem;
+            width: 64px; height: 3px; background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+        }
+        .lead { color: var(--text-2); font-size: 1.05rem; max-width: 720px; }
+
+        /* ==== Первый экран ==== */
+        #about {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 7rem 0 4rem;
+            background:
+                radial-gradient(ellipse 60% 50% at 80% 10%, rgba(216, 179, 159, 0.07), transparent),
+                radial-gradient(ellipse 50% 40% at 10% 90%, rgba(201, 168, 106, 0.05), transparent);
+        }
+        #about h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+        .about-sub { color: var(--accent); font-size: 1.05rem; margin-bottom: 2rem; font-weight: 500; }
+        .about-text p { color: var(--text-2); margin-bottom: 1.2rem; max-width: 760px; }
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin: 2.4rem 0 2rem; }
+        .trust-line {
+            display: flex; gap: 2rem; flex-wrap: wrap;
+            padding-top: 1.4rem; border-top: 1px solid var(--border);
+            color: var(--text-2); font-size: 0.9rem;
+        }
+        .trust-line strong { color: var(--text); font-weight: 600; }
+
+        /* ==== Услуги ==== */
+        .services-group { margin-bottom: 3.5rem; }
+        .services-group h3 { font-size: 1.5rem; margin-bottom: 1.6rem; color: var(--accent); }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem;
+        }
+        .service-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.7rem; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px); border-color: rgba(216, 179, 159, 0.4);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+        }
+        .service-card h4 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .service-card p { color: var(--text-2); font-size: 0.92rem; margin-bottom: 0.8rem; }
+        .service-card .duration {
+            display: inline-block; font-size: 0.78rem; color: var(--gold);
+            border: 1px solid var(--border); border-radius: 20px; padding: 0.15rem 0.7rem;
+        }
+        .services-note {
+            margin-top: 1.6rem; padding: 1.2rem 1.6rem;
+            background: rgba(216, 179, 159, 0.06); border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0; color: var(--text-2); font-style: italic;
+        }
+        .services-price {
+            margin-top: 2.4rem; text-align: center; color: var(--text-2); font-size: 0.95rem;
+        }
+
+        /* ==== Почему возвращаются ==== */
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
+        .why-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 2rem; text-align: center; transition: transform 0.3s, border-color 0.3s;
+        }
+        .why-card:hover { transform: translateY(-4px); border-color: rgba(216, 179, 159, 0.4); }
+        .why-card .icon {
+            width: 56px; height: 56px; margin: 0 auto 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(216, 179, 159, 0.1); border-radius: 50%;
+            color: var(--accent);
+        }
+        .why-card h4 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+        .why-card p { color: var(--text-2); font-size: 0.93rem; }
+
+        /* ==== Шаги ==== */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; counter-reset: step; }
+        .step {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.8rem; position: relative;
+        }
+        .step-number {
+            font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700;
+            color: rgba(216, 179, 159, 0.25); line-height: 1; margin-bottom: 0.8rem;
+        }
+        .step h4 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .step p { color: var(--text-2); font-size: 0.9rem; }
+
+        /* ==== FAQ ==== */
+        .faq-item {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            margin-bottom: 0.9rem; overflow: hidden;
+        }
+        .faq-question {
+            width: 100%; background: none; border: none; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+            padding: 1.2rem 1.5rem; text-align: left;
+            color: var(--text); font-family: 'Manrope', sans-serif; font-size: 1.02rem; font-weight: 600;
+        }
+        .faq-question svg { flex-shrink: 0; width: 22px; height: 22px; color: var(--accent); transition: transform 0.3s; }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.5rem; color: var(--text-2);
+        }
+        .faq-item.open .faq-answer { max-height: 400px; padding: 0 1.5rem 1.3rem; }
+
+        /* ==== CTA ==== */
+        .cta {
+            background:
+                radial-gradient(ellipse 50% 80% at 50% 0%, rgba(216, 179, 159, 0.1), transparent),
+                var(--bg-card);
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .cta h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+        .cta p { color: var(--text-2); max-width: 680px; margin: 0 auto 2rem; }
+
+        /* ==== Контакты ==== */
+        .contacts-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem;
+            margin-bottom: 2.5rem;
+        }
+        .contact-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.6rem; text-align: center;
+        }
+        .contact-card .label {
+            display: block; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--text-2); margin-bottom: 0.6rem;
+        }
+        .contact-card .value { font-size: 1.05rem; font-weight: 600; word-break: break-word; }
+        .contact-card a:hover { color: var(--accent); }
+        .contact-note { text-align: center; color: var(--text-2); font-size: 0.95rem; max-width: 640px; margin: 0 auto 2.5rem; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 2rem; text-align: center; color: var(--text-2); font-size: 0.85rem;
+        }
+
+        /* ==== Кнопка наверх ==== */
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: var(--accent); color: #1a1a1d; border: none;
+            font-size: 1.3rem; cursor: pointer;
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            transition: 0.3s; box-shadow: 0 8px 24px rgba(216, 179, 159, 0.3);
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-3px); }
+
+        /* ==== Модальное окно ==== */
+        .modal {
+            position: fixed; inset: 0; z-index: 300;
+            display: flex; align-items: center; justify-content: center; padding: 1rem;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px);
+            opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .modal.open { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 20px;
+            width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
+            padding: 2.2rem; position: relative;
+            transform: translateY(20px); transition: transform 0.3s;
+        }
+        .modal.open .modal-content { transform: translateY(0); }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+            color: var(--text); font-size: 1.3rem; line-height: 1; cursor: pointer;
+        }
+        .modal-close:hover { background: rgba(216,179,159,0.15); }
+        .modal h3 { text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem; }
+        .modal .modal-hint { text-align: center; color: var(--text-2); font-size: 0.88rem; margin-bottom: 1.6rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--text-2); margin-bottom: 0.4rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.85rem 1rem;
+            background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+            color: var(--text); font-family: 'Manrope', sans-serif; font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .form-group textarea { min-height: 90px; resize: vertical; }
+        .error-msg { display: none; color: #e07a7a; font-size: 0.8rem; margin-top: 0.3rem; }
+        .form-group.invalid .error-msg { display: block; }
+        .form-group.invalid input { border-color: #e07a7a; }
+        .success-screen { display: none; text-align: center; padding: 1rem 0; }
+        .success-screen.show { display: block; }
+        .success-screen .check {
+            width: 64px; height: 64px; margin: 0 auto 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(216, 179, 159, 0.15); border-radius: 50%;
+            font-size: 1.8rem; color: var(--accent);
+        }
+        .success-screen h3 { margin-bottom: 0.6rem; }
+        .success-screen p { color: var(--text-2); font-size: 0.95rem; margin-bottom: 1.6rem; }
+
+        /* ==== Анимация появления ==== */
+        .reveal {
+            opacity: 0; transform: translateY(26px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            html { scroll-behavior: auto; }
+        }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        /* ==== Адаптив ==== */
+        @media (max-width: 991px) {
+            .pc-menu { display: none; }
+            .burger { display: flex; }
+            #about { padding-top: 6rem; min-height: auto; }
+        }
+        @media (max-width: 640px) {
+            .navbar { padding: 0.8rem 1.2rem; }
+            .container { padding: 3.5rem 1.2rem; }
+            .hero-btns .btn { width: 100%; text-align: center; }
+            .trust-line { flex-direction: column; gap: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="navbar">
+            <a href="#about" class="logo">Дарья<span style="color: var(--text);">.</span></a>
+
+            <!-- Меню для ПК (992px и шире) -->
+            <nav class="pc-menu" aria-label="Основное меню">
+                <a href="#about" class="active">Обо мне</a>
+                <a href="#services">Услуги</a>
+                <a href="#why">Почему ко мне</a>
+                <a href="#steps">Консультация</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contacts">Контакты</a>
+                <button class="btn btn-accent open-modal" style="padding: 0.65rem 1.5rem;">Записаться</button>
+            </nav>
+
+            <!-- Бургер (меньше 992px) -->
+            <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <nav aria-label="Мобильное меню">
+            <ul>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#why">Почему ко мне возвращаются</a></li>
+                <li><a href="#steps">Как проходит консультация</a></li>
+                <li><a href="#faq">Частые вопросы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-contacts">
+            <a href="tel:+79823359625">8 (982) 335-62-5</a>
+            <a href="https://t.me/AveDarya" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://vk.ru/agnia.ogon" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        </div>
+        <button class="btn btn-accent open-modal">Записаться на консультацию</button>
+    </div>
+
+    <!-- Первый экран: Обо мне -->
+    <section id="about">
+        <div class="container">
+            <span class="section-tag reveal">Косметология и массаж · Магнитогорск</span>
+            <h1 class="reveal">Дарья — косметолог и массажист в Магнитогорске</h1>
+            <p class="about-sub reveal">Опыт более 5 лет. Индивидуальный подход, честность и комфорт в каждом сеансе.</p>
+            <div class="about-text reveal">
+                <p>Привет! Меня зовут Дарья, я косметолог и массажист с опытом более 5 лет.</p>
+                <p>Для меня косметология — это не про «стереть возраст» любой ценой, а про то, чтобы кожа выглядела живой, ухоженной и здоровой. А массаж — не про «сильные руки», а про умение почувствовать, где тело просит мягкости, а где — глубокой проработки.</p>
+                <p>Я не верю в универсальные программы «для всех». У каждой клиентки (и клиента!) своя история: у кого-то кожа реагирует на стресс, у кого-то отёки появляются из-за сидячей работы, у кого-то зажимы в шее не дают нормально спать. Поэтому я всегда начинаю с консультации и диагностики: смотрю состояние кожи, спрашиваю про образ жизни, уровень стресса, домашний уход, противопоказания. Только после этого предлагаю конкретные процедуры и план.</p>
+            </div>
+            <div class="hero-btns reveal">
+                <button class="btn btn-accent open-modal">Записаться на консультацию</button>
+                <a href="#services" class="btn btn-outline">Смотреть услуги</a>
+            </div>
+            <div class="trust-line reveal">
+                <span><strong>5+ лет</strong> практики</span>
+                <span><strong>Магнитогорск</strong>, ул. Лесопарковая, 93/1</span>
+                <span><strong>Индивидуальный</strong> план процедур</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="container">
+            <span class="section-tag reveal">Мои услуги</span>
+            <h2 class="section-title reveal">Косметология и массаж</h2>
+
+            <div class="services-group reveal">
+                <h3>Косметология — уход и работа с состоянием кожи</h3>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <h4>Комбинированная чистка лица</h4>
+                        <p>Глубокое очищение кожи механическим и ультразвуковым способами — без травмирования.</p>
+                        <span class="duration">60–90 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Ультразвуковая чистка</h4>
+                        <p>Деликатная чистка для регулярного ухода, подходит даже чувствительной коже.</p>
+                        <span class="duration">45–60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Атравматичное очищение</h4>
+                        <p>Глубокая чистка без механического давления — для проблемной и воспалённой кожи.</p>
+                        <span class="duration">60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Химические пилинги</h4>
+                        <p>Обновление кожи, выравнивание тона и рельефа. Подбираются по типу кожи и сезону.</p>
+                        <span class="duration">40–60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Уходовые протоколы</h4>
+                        <p>Многоступенчатые процедуры: увлажнение, питание, восстановление защитного барьера кожи.</p>
+                        <span class="duration">60–90 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Работа с отёчностью и рельефом</h4>
+                        <p>Лимфодренаж лица, разглаживание носогубной зоны, укрепление овала.</p>
+                        <span class="duration">45–60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Подбор домашнего ухода</h4>
+                        <p>Схема из 3–4 средств под ваш тип кожи и ритм жизни — с объяснением каждого шага.</p>
+                        <span class="duration">30 мин</span>
+                    </article>
+                </div>
+                <div class="services-note">Я не делаю агрессивных процедур без показаний и не навязываю «курсы на 10 сеансов». Если достаточно 3 процедур и грамотного ухода — скажу об этом честно.</div>
+            </div>
+
+            <div class="services-group reveal">
+                <h3>Массаж</h3>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <h4>Классический массаж</h4>
+                        <p>Общая проработка спины, шеи и плеч: снятие мышечного напряжения и усталости.</p>
+                        <span class="duration">60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Расслабляющий массаж</h4>
+                        <p>Мягкая техника для снятия стресса и восстановления. Идеально после тяжёлой недели.</p>
+                        <span class="duration">60–90 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Лимфодренажный массаж</h4>
+                        <p>Стимуляция оттока лимфы, уменьшение отёков и ощущение лёгкости в теле.</p>
+                        <span class="duration">60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Массаж лица</h4>
+                        <p>Скульптурная техника для тонуса мышц лица, чёткого овала и свежего цвета кожи.</p>
+                        <span class="duration">45–60 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Массаж шейно-воротниковой зоны</h4>
+                        <p>Работа с зажимами, из-за которых болит голова и напрягаются плечи.</p>
+                        <span class="duration">30–40 мин</span>
+                    </article>
+                    <article class="service-card">
+                        <h4>Зональный массаж спины</h4>
+                        <p>Адресная проработка конкретной зоны дискомфорта.</p>
+                        <span class="duration">40–60 мин</span>
+                    </article>
+                </div>
+                <div class="services-note">Работаю так, чтобы после сеанса не было «синяков» и чувства «меня выжали», а было ощущение «я наконец-то выдохнула» или «спина расправилась».</div>
+            </div>
+
+            <p class="services-price reveal">Стоимость уточняйте при записи — подберём программу под ваш запрос.</p>
+        </div>
+    </section>
+
+    <!-- Почему ко мне возвращаются -->
+    <section id="why">
+        <div class="container">
+            <span class="section-tag reveal">Мой подход</span>
+            <h2 class="section-title reveal">Почему ко мне возвращаются</h2>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+                    </div>
+                    <h4>Индивидуальный подход</h4>
+                    <p>Нет двух одинаковых лиц и тел — и нет двух одинаковых планов. Каждая программа собирается под ваш запрос и состояние.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h4>Прозрачность</h4>
+                    <p>Я заранее говорю, сколько примерно процедур понадобится, какой эффект можно ожидать и какие есть противопоказания. Никаких сюрпризов.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21C7 17 3 13.5 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4.5-4 8-9 12z"/></svg>
+                    </div>
+                    <h4>Комфорт и безопасность</h4>
+                    <p>Одноразовые расходники, стерильные инструменты, проверенные средства. Если процедура вам не подходит — я прямо скажу об этом и предложу альтернативу.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как проходит консультация -->
+    <section id="steps">
+        <div class="container">
+            <span class="section-tag reveal">Процесс</span>
+            <h2 class="section-title reveal">Как проходит консультация</h2>
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-number">01</div>
+                    <h4>Разговор</h4>
+                    <p>Вы рассказываете, что беспокоит: отёки по утрам, тусклый цвет лица, боль в шее, желание «просто расслабиться».</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">02</div>
+                    <h4>Осмотр</h4>
+                    <p>Я оцениваю состояние кожи и напряжение мышц, особенно в зоне шеи и плеч.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">03</div>
+                    <h4>Анализ</h4>
+                    <p>Учитываем домашний уход, образ жизни, сон и уровень стресса — всё это влияет на результат.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">04</div>
+                    <h4>План</h4>
+                    <p>Предлагаю конкретные процедуры и объясняю, зачем каждая из них и сколько сеансов понадобится.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <span class="section-tag reveal">Частые вопросы</span>
+            <h2 class="section-title reveal">FAQ</h2>
+
+            <div class="faq-item open reveal">
+                <button class="faq-question" aria-expanded="true">
+                    А мне точно подойдёт массаж? Вдруг будет больно?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Я работаю в комфортной зоне чувствительности: если что-то неприятно — сразу корректирую силу и технику. Боль — не показатель эффективности.</div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Сколько процедур нужно, чтобы был результат?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Первые изменения заметны уже после 1–2 сеансов. Стойкий эффект — курс из 5–10 процедур, количество подбираем индивидуально после консультации.</div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Есть ли противопоказания?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Да, есть. Перед процедурой я обязательно уточняю анамнез и при необходимости прошу консультацию врача. Безопасность для меня важнее скорости результата.</div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Можно ли совмещать косметологию и массаж в один день?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Зависит от процедур. Мягкий уход и расслабляющий массаж — можно. Глубокие процедуры лучше разнести по дням. Подскажу на консультации.</div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Как подготовиться к сеансу?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Для массажа: не приходите на полный желудок, наденьте удобную одежду. Для косметологии: не делайте пилинги за 2–3 дня до процедуры, снимите макияж перед визитом.</div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Где вы находитесь и как записаться?
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">Кабинет находится в Магнитогорске, ул. Лесопарковая, 93/1. Запись — по телефону или в Telegram.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <span class="section-tag reveal">Начнём?</span>
+            <h2 class="reveal">Забота о себе не должна быть стрессом</h2>
+            <p class="reveal">Мой принцип простой: результат должен быть не «на один вечер», а накопительным и естественным. И при этом на сеансе должно быть спокойно и приятно.</p>
+            <p class="reveal">Записывайтесь на консультацию: разберём ваш запрос, посмотрим состояние кожи и тела, и я предложу комфортный план.</p>
+            <button class="btn btn-accent open-modal reveal">Записаться на консультацию</button>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <span class="section-tag reveal">Связь со мной</span>
+            <h2 class="section-title reveal">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card reveal">
+                    <span class="label">Адрес</span>
+                    <span class="value">Магнитогорск,<br>ул. Лесопарковая, 93/1</span>
+                </div>
+                <div class="contact-card reveal">
+                    <span class="label">Телефон</span>
+                    <a class="value" href="tel:+7982335625">8 (982) 335-62-5</a>
+                </div>
+                <div class="contact-card reveal">
+                    <span class="label">Telegram</span>
+                    <a class="value" href="https://t.me/AveDarya" target="_blank" rel="noopener noreferrer">t.me/AveDarya</a>
+                </div>
+                <div class="contact-card reveal">
+                    <span class="label">ВКонтакте</span>
+                    <a class="value" href="https://vk.ru/agnia.ogon" target="_blank" rel="noopener noreferrer">vk.ru/agnia.ogon</a>
+                </div>
+            </div>
+            <p class="contact-note reveal">Как найти кабинет: позвоните или напишите в Telegram — пришлю точную схему проезда и отвечу на любые вопросы перед визитом.</p>
+            <div style="text-align: center;" class="reveal">
+                <button class="btn btn-accent open-modal">Записаться на консультацию</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>© Дарья — косметолог и массажист, Магнитогорск, 2025</footer>
+
+    <!-- Кнопка наверх -->
+    <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+
+    <!-- Модальное окно записи -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Запись на консультацию">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+            <div id="formScreen">
+                <h3>Запись на консультацию</h3>
+                <p class="modal-hint">Заполните форму — заявка уйдёт мне в Telegram одним нажатием.</p>
+                <form id="appointmentForm" novalidate>
+                    <div class="form-group" id="fg-name">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" placeholder="Ваше имя" autocomplete="name">
+                        <span class="error-msg">Введите имя (минимум 2 символа)</span>
+                    </div>
+                    <div class="form-group" id="fg-phone">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 000-00-00" autocomplete="tel">
+                        <span class="error-msg">Введите телефон полностью — 11 цифр</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Удобное время</label>
+                        <input type="time" id="time">
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Комментарий</label>
+                        <textarea id="comment" placeholder="Что беспокоит, вопросы, пожелания..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="width: 100%;">Отправить заявку</button>
+                </form>
+            </div>
+            <div class="success-screen" id="successScreen">
+                <div class="check">✓</div>
+                <h3>Заявка готова!</h3>
+                <p>Осталось отправить её мне — нажмите кнопку ниже, откроется Telegram с готовым сообщением.</p>
+                <a class="btn btn-accent" id="tgSendLink" href="#" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+
+        // ===== Мобильное меню =====
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMenu(force) {
+            const open = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('open');
+            mobileMenu.classList.toggle('open', open);
+            burgerBtn.classList.toggle('active', open);
+            burgerBtn.setAttribute('aria-expanded', open);
+            mobileMenu.setAttribute('aria-hidden', !open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        burgerBtn.addEventListener('click', () => toggleMenu());
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('open')) toggleMenu(false); });
+
+        // ===== Модальное окно =====
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modalClose');
+
+        function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+            // сброс к форме при следующем открытии
+            setTimeout(() => {
+                document.getElementById('formScreen').style.display = '';
+                document.getElementById('successScreen').classList.remove('show');
+            }, 300);
+        }
+        document.querySelectorAll('.open-modal').forEach(btn => btn.addEventListener('click', () => { toggleMenu(false); openModal(); }));
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+        // ===== Валидация и отправка формы =====
+        const form = document.getElementById('appointmentForm');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phoneDigits = document.getElementById('phone').value.replace(/\D/g, '');
+            const time = document.getElementById('time').value;
+            const comment = document.getElementById('comment').value.trim();
+
+            const nameOk = name.length >= 2;
+            const phoneOk = phoneDigits.length === 11;
+            document.getElementById('fg-name').classList.toggle('invalid', !nameOk);
+            document.getElementById('fg-phone').classList.toggle('invalid', !phoneOk);
+            if (!nameOk || !phoneOk) return;
+
+            const text = 'Заявка с сайта\nИмя: ' + name +
+                '\nТелефон: ' + phoneDigits +
+                (time ? '\nУдобное время: ' + time : '') +
+                (comment ? '\nКомментарий: ' + comment : '') +
+                '\nХочу записаться на консультацию.';
+
+            const link = document.getElementById('tgSendLink');
+            link.href = 'https://t.me/AveDarya?text=' + encodeURIComponent(text);
+
+            document.getElementById('formScreen').style.display = 'none';
+            document.getElementById('successScreen').classList.add('show');
+            form.reset();
+        });
+
+        // Маска телефона: оставляем только цифры, форматируем
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', () => {
+            let d = phoneInput.value.replace(/\D/g, '');
+            if (d.startsWith('8')) d = '7' + d.slice(1);
+            if (d && !d.startsWith('7')) d = '7' + d;
+            let out = '';
+            if (d.length > 0) out = '+7';
+            if (d.length > 1) out += ' (' + d.slice(1, 4);
+            if (d.length >= 5) out += ') ' + d.slice(4, 7);
+            if (d.length >= 8) out += '-' + d.slice(7, 9);
+            if (d.length >= 10) out += '-' + d.slice(9, 11);
+            phoneInput.value = out;
+        });
+
+        // ===== Аккордеон FAQ =====
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item.open').forEach(i => {
+                    i.classList.remove('open');
+                    i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                if (!wasOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // ===== Кнопка наверх =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 600);
+        }, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ===== Подсветка активного пункта меню =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.pc-menu a');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => observer.observe(s));
+
+        // ===== Появление секций при скролле =====
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
