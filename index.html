@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Дарья — косметолог и массажист в Магнитогорске | Запись на консультацию</title>
-    <meta name="description" content="Профессиональная косметология и массаж в Магнитогорске: чистки, пилинги, лимфодренажный и расслабляющий массаж. Индивидуальный подход, опыт более 5 лет. Запись: 8 (982) 335-62-5">
+    <meta name="description" content="Профессиональная косметология и массаж в Магнитогорске: чистки, пилинги, лимфодренажный и расслабляющий массаж. Индивидуальный подход, опыт более 5 лет. Запись: 8 (982) 335-96-25">
     <meta property="og:title" content="Дарья — косметолог и массажист в Магнитогорске">
     <meta property="og:description" content="Индивидуальный подход, честность и комфорт в каждом сеансе. Опыт более 5 лет.">
     <meta property="og:type" content="website">
@@ -327,6 +327,8 @@
         }
         .success-screen h3 { margin-bottom: 0.6rem; }
         .success-screen p { color: var(--text-2); font-size: 0.95rem; margin-bottom: 1.6rem; }
+        .submit-btn { width: 100%; position: relative; }
+        .submit-btn:disabled { opacity: 0.6; cursor: wait; }
 
         /* ==== Анимация появления ==== */
         .reveal {
@@ -665,7 +667,7 @@
         </div>
     </section>
 
-    <footer>© Дарья — косметолог и массажист, Магнитогорск, 2026</footer>
+    <footer>© Дарья — косметолог и массажист, Магнитогорск, 2025</footer>
 
     <!-- Кнопка наверх -->
     <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
@@ -676,7 +678,7 @@
             <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
             <div id="formScreen">
                 <h3>Запись на консультацию</h3>
-                <p class="modal-hint">Заполните форму — заявка уйдёт мне в Telegram одним нажатием.</p>
+                <p class="modal-hint">Заполните форму — заявка уйдёт мне напрямую, отвечу в ближайшее время.</p>
                 <form id="appointmentForm" novalidate>
                     <div class="form-group" id="fg-name">
                         <label for="name">Имя</label>
@@ -696,20 +698,24 @@
                         <label for="comment">Комментарий</label>
                         <textarea id="comment" placeholder="Что беспокоит, вопросы, пожелания..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-accent" style="width: 100%;">Отправить заявку</button>
+                    <button type="submit" class="btn btn-accent submit-btn" id="submitBtn">Отправить заявку</button>
                 </form>
             </div>
             <div class="success-screen" id="successScreen">
                 <div class="check">✓</div>
-                <h3>Заявка готова!</h3>
-                <p>Осталось отправить её мне — нажмите кнопку ниже, откроется Telegram с готовым сообщением.</p>
-                <a class="btn btn-accent" id="tgSendLink" href="#" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a>
+                <h3>Заявка отправлена!</h3>
+                <p id="successText">Я получила вашу заявку и свяжусь с вами в ближайшее время. Если хотите написать что-то ещё — можете написать мне напрямую в Telegram.</p>
+                <a class="btn btn-outline" id="tgSendLink" href="https://t.me/AveDarya" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
             </div>
         </div>
     </div>
 
     <script>
         'use strict';
+
+        // ===== Настройки Telegram-бота =====
+        const BOT_TOKEN = '9141708345:AAFwqVJGFooMw7okWpWHX6uIJuy0GtuepjQ';
+        const CHAT_ID = '8316375358';
 
         // ===== Мобильное меню =====
         const burgerBtn = document.getElementById('burgerBtn');
@@ -735,7 +741,6 @@
         function closeModal() {
             modal.classList.remove('open');
             document.body.style.overflow = '';
-            // сброс к форме при следующем открытии
             setTimeout(() => {
                 document.getElementById('formScreen').style.display = '';
                 document.getElementById('successScreen').classList.remove('show');
@@ -746,10 +751,38 @@
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-        // ===== Валидация и отправка формы =====
+        // ===== Отправка заявки в бота =====
         const form = document.getElementById('appointmentForm');
+        const submitBtn = document.getElementById('submitBtn');
 
-        form.addEventListener('submit', e => {
+        function buildMessage(name, phoneDigits, time, comment) {
+            return '🔔 Новая заявка с сайта\n\n' +
+                'Имя: ' + name + '\n' +
+                'Телефон: +' + phoneDigits +
+                (time ? '\nУдобное время: ' + time : '') +
+                (comment ? '\nКомментарий: ' + comment : '');
+        }
+
+        async function sendToBot(text) {
+            try {
+                const response = await fetch('https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                const result = await response.json();
+                return result.ok === true;
+            } catch (err) {
+                console.error('Ошибка отправки в бот:', err);
+                return false;
+            }
+        }
+
+        form.addEventListener('submit', async e => {
             e.preventDefault();
             const name = document.getElementById('name').value.trim();
             const phoneDigits = document.getElementById('phone').value.replace(/\D/g, '');
@@ -762,18 +795,43 @@
             document.getElementById('fg-phone').classList.toggle('invalid', !phoneOk);
             if (!nameOk || !phoneOk) return;
 
-            const text = 'Заявка с сайта\nИмя: ' + name +
-                '\nТелефон: ' + phoneDigits +
-                (time ? '\nУдобное время: ' + time : '') +
-                (comment ? '\nКомментарий: ' + comment : '') +
-                '\nХочу записаться на консультацию.';
+            const messageText = buildMessage(name, phoneDigits, time, comment);
 
-            const link = document.getElementById('tgSendLink');
-            link.href = 'https://t.me/AveDarya?text=' + encodeURIComponent(text);
+            // Блокируем кнопку на время отправки
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправляю...';
+
+            const sent = await sendToBot(messageText);
+
+            // На всякий случай сохраняем заявку локально — ничего не потеряется
+            try {
+                const saved = JSON.parse(localStorage.getItem('darya_leads') || '[]');
+                saved.push({ name, phone: '+' + phoneDigits, time, comment, sent, at: new Date().toISOString() });
+                localStorage.setItem('darya_leads', JSON.stringify(saved));
+            } catch (err) { /* приватный режим — не критично */ }
 
             document.getElementById('formScreen').style.display = 'none';
-            document.getElementById('successScreen').classList.add('show');
-            form.reset();
+
+            if (sent) {
+                // Всё ушло боту — клиенту нужен только спокойный экран успеха
+                document.getElementById('successText').textContent =
+                    'Я получила вашу заявку и свяжусь с вами в ближайшее время. Если хотите написать что-то ещё — можете написать мне напрямую в Telegram.';
+                document.getElementById('tgSendLink').textContent = 'Написать в Telegram';
+                document.getElementById('tgSendLink').href = 'https://t.me/AveDarya';
+                document.getElementById('successScreen').classList.add('show');
+                form.reset();
+            } else {
+                // Интернет у клиента дрогнул — даём запасной путь, чтобы заявка не пропала
+                document.getElementById('successText').textContent =
+                    'Не получилось отправить заявку автоматически — но она не потерялась! Нажмите кнопку ниже: откроется Telegram с уже готовым сообщением, просто отправьте его.';
+                const link = document.getElementById('tgSendLink');
+                link.textContent = 'Отправить заявку в Telegram';
+                link.href = 'https://t.me/AveDarya?text=' + encodeURIComponent(messageText);
+                document.getElementById('successScreen').classList.add('show');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить заявку';
         });
 
         // Маска телефона: оставляем только цифры, форматируем
